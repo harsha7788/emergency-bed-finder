@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Bed Finder</title>
+<meta name="theme-color" content="#ef3b4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff4d5e'/%3E%3Cpath d='M4 17h6l3-8 5 14 3-6h7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+    <span><b>Emergency Bed Finder</b><small>Live hospital availability</small></span>
+  </a>
+  <div class="top-right">
+    <span class="live"><i></i>Live data</span>
+    <a class="pill" href="/admin.html">Admin login →</a>
+  </div>
+</header>
+
+<main class="stage">
+  <div id="map" class="map"></div>
+  <aside class="panel">
+    <div id="resv" class="hidden"></div>
+
+    <section id="searchCard">
+      <div class="hero">
+        <h1>Find a bed <em>in seconds.</em></h1>
+        <p>Live ICU, oxygen and ambulance availability, ranked by distance, capacity and how fresh the data is.</p>
+      </div>
+      <div class="sec" style="margin:14px 0 0">
+        <div class="label">I need</div>
+        <div class="needs" id="needs"></div>
+        <div class="label">Patient location</div>
+        <div class="locrow">
+          <button class="chip-btn" id="locate"></button>
+          <span class="muted" id="locText">or tap the map to place the pin</span>
+        </div>
+        <div class="label">Search radius</div>
+        <div class="seg" id="radiusSeg">
+          <button data-r="10" class="on">10 km</button><button data-r="20">20 km</button><button data-r="50">50 km</button>
+        </div>
+        <button class="cta" id="go"></button>
+      </div>
+    </section>
+
+    <div id="results"></div>
+    <footer class="note">Demo data: all hospitals are fictional. Only hospitals that updated in the last 60 minutes are shown.</footer>
+  </aside>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/ui.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

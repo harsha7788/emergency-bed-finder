@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin console · Emergency Bed Finder</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff4d5e'/%3E%3Cpath d='M4 17h6l3-8 5 14 3-6h7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar dark">
+  <a class="brand" href="/">
+    <span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+    <span><b>Emergency Bed Finder</b><small>Admin console</small></span>
+  </a>
+  <div class="top-right">
+    <span class="live" id="conn"><i></i>Live</span>
+    <a class="pill" href="/">← Public search</a>
+    <button class="pill hidden" id="logout" style="cursor:pointer">Sign out</button>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<div id="login" class="loginwrap">
+  <section class="lhero">
+    <h1>One console. <em>Every hospital.</em></h1>
+    <p>See every patient request as it arrives, open it, check that hospital's live numbers, and confirm availability, all from a single sign-in.</p>
+    <div class="lfeat" id="lfeat"></div>
+  </section>
+  <section class="lform">
+    <form class="lcard" id="loginForm">
+      <h2>Admin sign in</h2>
+      <p class="muted" style="margin-top:4px">Authorised administrators only.</p>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required placeholder="admin@bedfinder.test"></div>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <button class="cta" style="margin-top:20px">Sign in</button>
+      <div id="loginErr" class="banner err hidden" style="margin-top:14px"></div>
+      <div class="demo"><b>Demo account</b><br><code>admin@bedfinder.test</code><br>password <code>demo1234</code></div>
+    </form>
+  </section>
+</div>
+
+<!-- CONSOLE -->
+<div id="app" class="cc hidden">
+  <aside class="inbox">
+    <div class="nav">
+      <button data-tab="requests" class="on">Requests <span class="chip red" id="reqBadge">0</span></button>
+      <button data-tab="hospitals">Hospitals <span class="chip dark" id="hosBadge">0</span></button>
+    </div>
+    <div class="subnav" id="subnav"></div>
+    <div id="list" class="list"></div>
+  </aside>
+  <main id="detail" class="detail"></main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/ui.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
